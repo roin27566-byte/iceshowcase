@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冰境穿梭 | 哈尔滨冰雪文化数字化转译成果展示</title>
+    <style>
+        /* --- 基础颜色和字体设置 --- */
+        :root {
+            --primary-blue: #154360; /* 深蓝文字 */
+            --accent-blue: #2980B9;  /* 亮蓝装饰 */
+            --bg-gradient-start: #F4F6F7;
+            --bg-gradient-end: #D6EAF8;
+            --card-bg: rgba(255, 255, 255, 0.95); /* 近白色卡片背景 */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif; /* 使用通用中文字体 */
+            /* 蓝色到白色的渐变背景，模拟冰雪通透感 */
+            background: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--primary-blue);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- 雪花背景动画 --- */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            text-shadow: 0 0 1px #000;
+            user-select: none;
+            z-index: 0;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0.3; }
+        }
+
+        /* --- 布局容器 --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* --- 头部 Hero Section --- */
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            margin: 0;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        /* --- 项目简介 --- */
+        .intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            font-size: 1.15rem;
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent-blue);
+        }
+
+        /* --- 视频展示区卡片 --- */
+        .video-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 70px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(21, 67, 96, 0.15);
+        }
+
+        /* 视频容器 */
+        .video-wrapper {
+            flex: 1.2; /* 视频占位略大 */
+            height: 400px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        /* 确保视频充满容器 */
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 保证视频画面不被拉伸，填满容器 */
+        }
+
+        .text-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .text-content h2 {
+            font-size: 2.2rem;
+            margin-top: 0;
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--accent-blue);
+            display: inline-block;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .text-content p {
+            line-height: 1.9;
+            color: #444;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .tags {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        .tags span {
+            display: inline-block;
+            margin-right: 15px;
+            padding: 5px 10px;
+            background: #EBF5FB;
+            border-radius: 5px;
+        }
+
+        /* --- Z型布局控制 (视频左右交替) --- */
+        .video-section.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* --- 页脚 --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #D6EAF8;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const snowflakeCount = 40; // 增加雪花数量
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '&#10052;'; // 雪花字符
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 4 + 6) + 's'; // 6-10s 下落时间
+                snowflake.style.animationDelay = (Math.random() * 5) + 's'; // 延迟出现
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3; // 透明度变化
+                snowflake.style.fontSize = (Math.random() * 8 + 10) + 'px';
+                document.body.appendChild(snowflake);
+            }
+        });
+    </script>
+
+    <div class="container">
+        <header>
+            <h1>冰境穿梭</h1>
+            <div class="subtitle">基于VR/AI技术赋能 | 冰雪文化传播路径研究中期成果展示</div>
+        </header>
+
+        <section class="intro">
+            <p>基于用户深度调研与严谨的产业分析，本项目利用先进的 <strong>AIGC (人工智能生成内容)</strong> 技术，突破地域与季节限制，对哈尔滨独特的冰雪文化进行了数字化转译。以下是项目组针对历史文脉、匠心建造、民俗传承三大核心维度开发的视频成果演示。</p>
+        </section>
+
+        <div class="video-section">
+            <div class="video-wrapper">
+                <video src="history.mp4" controls autoplay muted loop></video>
+            </div>
+            <div class="text-content">
+                <h2>Chapter I: 冰灯·源流之光</h2>
+                <p>从微弱的烛火，到点亮城市的璀璨名片。本篇章基于严谨的历史考据，利用AI技术重现了冰灯的起源。跨越百年的光影流转，不仅是民间智慧的结晶，更是冰雪文化从“生存技能”向“生活艺术”演进的历史见证。</p>
+                <div class="tags"><span># 历史溯源</span><span># 非遗技艺</span><span># 文化图腾</span></div>
+            </div>
+        </div>
+
+        <div class="video-section reverse">
+            <div class="video-wrapper">
+                <video src="build.mp4" controls muted loop></video>
+            </div>
+            <div class="text-content">
+                <h2>Chapter II: 冰建·奇观崛起</h2>
+                <p>您将以第一人称视角，深入“冰雪大世界”的建造现场。这不是简单的堆砌，而是一场与温度赛跑的工程史诗。视频通过AIGC模拟还原了部分建造过程，致敬那些在极寒中创造奇迹的工匠精神，让您沉浸式体验一座冰雪之城是如何拔地而起的。</p>
+                <div class="tags"><span># 第一视角</span><span># 大国工匠</span><span># 沉浸体验</span></div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <div class="video-wrapper">
+                <video src="sports.mp4" controls muted loop></video>
+            </div>
+            <div class="text-content">
+                <h2>Chapter III: 冰嬉·古今竞速</h2>
+                <p>古老的冰嬉穿越时空，与现代冬奥滑雪健儿并肩疾驰。本篇章打破了物理时空的界限，将传统的民俗趣味与现代竞技的奥林匹克精神进行融合。这不仅是速度的较量，更是冰雪精神代代相传的生动写照，展现了冰雪运动从“观赏”到“竞技”的升华。</p>
+                <div class="tags"><span># 跨越时空</span><span># 民俗传承</span><span># 冬奥精神</span></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 基于VR/AI技术的冰雪文化传播研究团队<br>中期检查汇报专用资料</p>
+        </footer>
+    </div>
+</body>
+</html>
